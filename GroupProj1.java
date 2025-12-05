@@ -20,13 +20,14 @@ public class GroupProj1 {
 	static double totGrades;
 	static double average;
 	static String status;
-	static boolean isComputed = true;
+	static boolean isComputed;
 	static Scanner input = new Scanner(System.in);
 	
 	
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		//* group activity
+		isComputed = false;
 		String choice="";
 		do {
 		MainMenu();
@@ -102,7 +103,7 @@ public class GroupProj1 {
 	
 	//*Compute Student Average
 	public static void ComputeAve() {
-		if (isComputed){
+		if (isComputed == true){
 			System.out.println("Average: " + average);
 			status = (average >= 75) ? "PASS" : "FAIL";
 			System.out.println("Status: " + status);			
@@ -110,7 +111,7 @@ public class GroupProj1 {
 		}
 		else {
 			average = 0;
-			if (studentName == "") {
+			if (studentName == null) {
 				System.out.println("===== Invalid option. Add Student Information first ===== ");
 			}
 			else {
@@ -118,18 +119,18 @@ public class GroupProj1 {
 				System.out.println("Average: " + average);
 				status = (average >= 75) ? "PASS" : "FAIL";
 				System.out.println("Status: " + status);			
-				return;
-		}
-			isComputed = true;
+				isComputed = true;
+			}
+			return;
 		}
 	}
 	
 	//* Display Student Information
 	public static void DisplayInfo() {
-		if (studentName == "") {
+		if (studentName == null) {
 			System.out.println("===== Invalid option. Add Student Information first ===== ");
 		}
-		else if(studentName != "" && average == 0 ){
+		else if(studentName != null && average == 0 ){
 			System.out.println("===== Invalid option. Compute Student Average first ===== ");
 		}
 		else {
