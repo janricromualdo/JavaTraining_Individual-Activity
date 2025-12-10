@@ -17,9 +17,11 @@ public class Main {
 		Vehicle truck = new Truck(16,"Isuzu");
 		
 		refuelVehicle(car);
+		startVehicle(car);
 		destroyVehicle(car);
 		
 		refuelVehicle(truck);
+		startVehicle(truck);
 		destroyVehicle(truck);
 		
 	}
@@ -30,6 +32,11 @@ public class Main {
 	public static void refuelVehicle(Vehicle vbrand) {
 		vbrand.refuel();
 		System.out.println("Vehicle " + vbrand.getnumberofWheels() + " wheels " + vbrand.getBrand() + " is now full tank");
+	}
+	
+	public static void startVehicle(Vehicle vbrand) {
+		vbrand.startEngine();
+		System.out.println("Vehicle " + vbrand.getBrand() + " is now running 300kph");
 	}
 	
 
